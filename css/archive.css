@@ -1,0 +1,39 @@
+:root{--navy:#002855;--muted:#717985;--border:#dde2e8;--light:#f4f5f7}
+*{box-sizing:border-box}html{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+body{margin:0;background:#f4f5f7;color:#20252b;font-size:15px;line-height:1.75}
+a{color:#28537c;overflow-wrap:anywhere}img{max-width:100%;height:auto}h1,h2,h3{line-height:1.45}
+.site-header{background:var(--navy);color:white;padding:12px 20px}.site-header a{color:white;text-decoration:none}
+.site-name{font-size:15px;font-weight:700;letter-spacing:.07em}.site-tagline{font-size:11px;color:#c5d1dd}
+.wrap{max-width:960px;margin:22px auto;padding:0 14px}
+.paper{background:white;padding:26px 28px;border:1px solid var(--border);border-radius:4px}
+.breadcrumb{font-size:12px;color:var(--muted);margin:0 0 14px}.breadcrumb a{color:var(--muted)}
+.article-title{font-size:24px;margin:10px 0}.post-date{font-size:12px;color:var(--muted);margin-bottom:24px}
+.article-body{color:#171b20;line-height:1.85;overflow-wrap:anywhere}
+.article-body iframe{max-width:100%}.article-body blockquote{margin:16px 0;padding:12px 15px;border-left:4px solid #aab8c6;background:#f7f8fa}
+.article-body .t_b,.article-body .res_body{color:#202020}
+.article-body img{display:block;margin:12px auto;max-width:100%;height:auto}
+.article-body .archive-media{display:block;margin:14px 0}
+.article-body .archive-embed-link,.article-body .archive-x-card{background:#f7f8fa;border:1px solid #d9dfe5;border-radius:5px;padding:10px 14px;margin:12px 0;overflow-wrap:anywhere}
+.article-body .archive-x-card{border-left:3px solid #a3b6ca}.article-body .archive-x-card p{margin:5px 0}
+.article-body .archive-x-card small{color:var(--muted)}
+.article-body table{max-width:100%;display:block;overflow:auto}
+.article-body .t_b{font-size:inherit}.article-body .res_name,.article-body .t_h{font-weight:600}
+.comment-header{border-top:1px solid var(--border);margin:28px 0 10px;padding-top:18px;font-size:19px}
+.comment-info{font-size:12px;color:var(--muted);margin:0 0 12px}
+.comment-set{margin:10px 0;padding:10px 12px;background:#f6f7f8;border:1px solid #eceef1;border-radius:4px}
+.comment-set.reply{margin-left:min(8vw,60px);background:#fafafa}
+.comment-byline{font-size:12px;margin-bottom:7px}.comment-author{font-weight:700}.comment-date{color:var(--muted);margin-left:9px}
+.comment-body{font-size:14px;line-height:1.75;white-space:normal;overflow-wrap:anywhere}
+.comment-orphan{font-size:11px;color:#a36d4b}
+.comment-btn-wrap{text-align:center;margin:22px 0}
+.comment-all-link{display:inline-block;background:var(--navy);border:2px solid var(--navy);color:white;font-size:16px;font-weight:700;padding:10px 21px;border-radius:4px;text-decoration:none}
+.comment-full-link{display:inline-block;border:2px solid var(--navy);color:var(--navy);padding:8px 18px;border-radius:4px;text-decoration:none}
+.comment-pagination{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:20px 0;padding:13px}
+.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.archive-card{display:flex;gap:11px;background:white;border:1px solid var(--border);padding:12px;border-radius:4px;text-decoration:none;color:inherit;min-height:95px}
+.archive-card:hover{border-color:#8ba2ba}.archive-card-title{font-size:14px;font-weight:650;line-height:1.55}
+.archive-card-date{font-size:11px;color:var(--muted)}
+.archive-thumb{width:74px;min-width:74px;height:65px;object-fit:contain;border-radius:4px;background:#e8edf3;display:flex;align-items:center;justify-content:center;font-size:26px;color:#38618a}
+.pager{display:flex;justify-content:center;gap:14px;margin:22px 0}.pager a,.pager strong{padding:6px 10px;background:white;border:1px solid var(--border);border-radius:3px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 12px}
+@media(max-width:700px){.wrap{padding:0 7px;margin:9px auto}.paper{padding:17px 13px}.article-title{font-size:20px}.archive-grid{grid-template-columns:1fr}.archive-card{padding:9px}.comment-set.reply{margin-left:20px}.comment-all-link{width:100%;font-size:15px}}
