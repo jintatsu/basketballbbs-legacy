@@ -18,12 +18,46 @@ a{color:#28537c;overflow-wrap:anywhere}img{max-width:100%;height:auto}h1,h2,h3{l
 .article-body .archive-x-card small{color:var(--muted)}
 .article-body table{max-width:100%;display:block;overflow:auto}
 .article-body .t_b{font-size:inherit}.article-body .res_name,.article-body .t_h{font-weight:600}
-.comment-header{border-top:1px solid var(--border);margin:28px 0 10px;padding-top:18px;font-size:19px}
+
+/* レス本文：名前欄直後のみ。ニュース要約やWordPressコメント欄には適用しない */
+.article-body .t_h + .t_b {
+    margin: 0 0 32px !important;
+    color: #555555 !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.8;
+}
+.article-body .t_h + .t_b span,
+.article-body .t_h + .t_b p,
+.article-body .t_h + .t_b div {
+    font-size: inherit !important;
+    font-weight: 700 !important;
+}
+
+
+/* WordPress側のレス色を復元：通常レスは#555、色指定レスは個別色を優先 */
+.article-body .reskon,
+.article-body .t_h + .t_b.reskon { color: #000022 !important; }
+.article-body .resblue,
+.article-body .t_h + .t_b.resblue { color: #0460a7 !important; }
+.article-body .resyellow,
+.article-body .t_h + .t_b.resyellow { color: #8C6239 !important; }
+.article-body .reshai,
+.article-body .t_h + .t_b.reshai { color: #4C6B73 !important; }
+
+.article-body p{margin:0 0 1.4em;line-height:1.8}
+.article-body h2:empty{display:none}
+.archive-section-title,.comment-header{display:block;background:#f5f7fa;border:1px solid #dce3eb;border-left:3px solid #597795;border-radius:2px;color:#273e54;padding:8px 11px;margin:22px 0 15px;font-size:15px;font-weight:650;line-height:1.55;letter-spacing:.01em}
+.article-body .archive-section-title{font-size:15px}
+.comment-header{font-size:14px;font-weight:400}
+
 .comment-info{font-size:12px;color:var(--muted);margin:0 0 12px}
 .comment-set{margin:10px 0;padding:10px 12px;background:#f6f7f8;border:1px solid #eceef1;border-radius:4px}
 .comment-set.reply{margin-left:min(8vw,60px);background:#fafafa}
 .comment-byline{font-size:12px;margin-bottom:7px}.comment-author{font-weight:700}.comment-date{color:var(--muted);margin-left:9px}
 .comment-body{font-size:14px;line-height:1.75;white-space:normal;overflow-wrap:anywhere}
+.comment-body p{margin:0 0 1.15em;line-height:1.75}
+.comment-body p:last-child{margin-bottom:0}
 .comment-orphan{font-size:11px;color:#a36d4b}
 .comment-btn-wrap{text-align:center;margin:22px 0}
 .comment-all-link{display:inline-block;background:var(--navy);border:2px solid var(--navy);color:white;font-size:16px;font-weight:700;padding:10px 21px;border-radius:4px;text-decoration:none}
@@ -37,3 +71,701 @@ a{color:#28537c;overflow-wrap:anywhere}img{max-width:100%;height:auto}h1,h2,h3{l
 .pager{display:flex;justify-content:center;gap:14px;margin:22px 0}.pager a,.pager strong{padding:6px 10px;background:white;border:1px solid var(--border);border-radius:3px}
 .footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 12px}
 @media(max-width:700px){.wrap{padding:0 7px;margin:9px auto}.paper{padding:17px 13px}.article-title{font-size:20px}.archive-grid{grid-template-columns:1fr}.archive-card{padding:9px}.comment-set.reply{margin-left:20px}.comment-all-link{width:100%;font-size:15px}}
+
+/* 白基調の動画・X保存カード。GUNDAM.LOGとは別のレイアウト。 */
+.article-body .nba-media-card {
+  display:block; max-width:680px; margin:16px 0 22px;
+  background:#fff; border:1px solid #dce3e8; border-radius:9px;
+  box-shadow:0 1px 3px rgba(20,35,45,.045); overflow:hidden;
+  color:#394854; line-height:1.55;
+}
+.article-body .nba-media-card a {color:#375d76;text-decoration:none}
+.article-body .nba-media-card a:hover {text-decoration:underline}
+.article-body .nba-youtube-link {display:flex;align-items:stretch;color:inherit;gap:0}
+.article-body .nba-video-preview {
+  display:flex; position:relative; flex:0 0 37%; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,#f1f4f6,#e7edf1); min-height:125px; overflow:hidden;
+}
+.article-body .nba-video-preview img {
+  display:block; width:100%; height:100%; max-width:none; margin:0!important;
+  object-fit:cover; aspect-ratio:16/9;
+}
+.article-body .nba-video-play {
+  display:flex; align-items:center; justify-content:center;
+  position:absolute; width:46px; height:34px; border-radius:8px;
+  color:#fff; background:rgba(22,39,51,.78); font-size:18px; font-weight:700;
+  inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  pointer-events:none;
+}
+.article-body .nba-video-content {display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;padding:12px 15px;gap:8px}
+.article-body .nba-media-source {display:inline-block;color:#667581;font-weight:600;font-size:11px;letter-spacing:.035em}
+/* 15px は「ニュース要約」「ネットの反応」「コメント一覧」と同じ。 */
+.article-body .nba-media-title {
+  display:block;width:100%;box-sizing:border-box;margin:0;padding:7px 9px;
+  color:#273e54;background:#f6f8fa;border-left:3px solid #597795;
+  font-size:15px;font-weight:650;line-height:1.55;
+}
+.article-body .nba-media-cta {
+  display:inline-flex;align-items:center;gap:6px;margin-top:auto;
+  padding:5px 11px;border:1px solid #cbd8e1;border-radius:5px;
+  background:#fff;color:#375d76;font-size:12px;font-weight:650;line-height:1.4;
+}
+.article-body .nba-x-card {padding:14px 16px 15px}
+.article-body .nba-x-header {display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.article-body .nba-x-badge {
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;
+  width:25px;height:25px;background:#f5f7f9;color:#263746;
+  border:1px solid #dee4e9;border-radius:7px;font-size:12px;font-weight:700;
+}
+.article-body .nba-x-account {min-width:0;color:#2c3c4b;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.article-body .nba-x-account small {display:block;color:#73808b;font-size:11px;font-weight:400}
+.article-body .nba-x-source {margin-left:auto;flex-shrink:0}
+.article-body .nba-x-text {margin:0 0 12px!important;color:#40505c;font-size:13px;font-weight:400;line-height:1.75;overflow-wrap:anywhere}
+.article-body .nba-x-card .nba-media-cta {margin-top:1px}
+/* 従来のレス用「すべての span/div を17px太字」に打ち勝つ。 */
+.article-body .t_h + .t_b .nba-media-card,
+.article-body .t_h + .t_b .nba-media-card div {font-size:13px!important;font-weight:400!important}
+.article-body .t_h + .t_b .nba-media-card .nba-media-title {font-size:15px!important;font-weight:650!important}
+.article-body .t_h + .t_b .nba-media-card .nba-media-source,
+.article-body .t_h + .t_b .nba-media-card .nba-x-account small {font-size:11px!important;font-weight:400!important}
+.article-body .t_h + .t_b .nba-media-card .nba-video-play {font-size:18px!important;font-weight:700!important}
+.article-body .t_h + .t_b .nba-media-card .nba-media-cta {font-size:12px!important;font-weight:650!important}
+.article-body .t_h + .t_b .nba-media-card .nba-x-account {font-size:13px!important;font-weight:650!important}
+.article-body .t_h + .t_b .nba-media-card .nba-x-text {font-size:13px!important;font-weight:400!important}
+@media (max-width:580px) {
+  .article-body .nba-youtube-link {flex-direction:column}
+  .article-body .nba-video-preview {flex-basis:auto;min-height:0;max-height:200px}
+  .article-body .nba-video-preview img {max-height:200px}
+  .article-body .nba-video-content {padding:12px 13px;gap:7px}
+  .article-body .nba-media-card {width:100%}
+}
+
+
+/* 2025-12-27: 灰色/薄灰色の囲み文だけ16px・細字。枠外のレスは17px太字のまま。 */
+.article-body .t_b > div:is(
+  [style*="#f4f4f4" i], [style*="#f6f6f6" i],
+  [style*="#fbfbfb" i], [style*="#f1f1f1" i]
+) {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.8 !important;
+}
+.article-body .t_b > div:is(
+  [style*="#f4f4f4" i], [style*="#f6f6f6" i],
+  [style*="#fbfbfb" i], [style*="#f1f1f1" i]
+) :is(span, p, div, li) {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  line-height: 1.8 !important;
+}
+
+
+/* ===== NBA ARCHIVE WARM WHITE THEME — 2026-12-27 =====
+   白を主役に、オレンジ/茶色をアクセントにしたデザイン。
+   本文のレス文字・reskon等の4色・改行処理には触れない。
+*/
+:root {
+  --navy: #a35422;
+  --muted: #76695f;
+  --border: #eaded2;
+  --light: #fff9f3;
+  --warm-orange: #db7a29;
+  --warm-brown: #69452f;
+  --warm-ink: #352f29;
+  --warm-wash: #fff7ef;
+}
+html {background:#fff; color-scheme:light;}
+body {background:#fff; color:var(--warm-ink);}
+a {color:#99501f; text-underline-offset:2px;}
+a:hover {color:#ca6a20;}
+a:focus-visible {outline:2px solid #d88743; outline-offset:3px; border-radius:3px;}
+
+/* ヘッダー：以前の濃紺ベタ塗りから、白×オレンジのアクセントへ */
+.site-header {
+  background:linear-gradient(90deg,#fff 0%,#fffaf5 100%);
+  color:var(--warm-brown);
+  border-bottom:3px solid var(--warm-orange);
+  box-shadow:0 2px 7px rgba(101,60,30,.055);
+  padding:14px max(20px,calc((100vw - 960px)/2 + 15px));
+}
+.site-header a {color:#754328;}
+.site-header a:hover {color:#b85f20;}
+.site-name {font-size:16px;letter-spacing:.035em;}
+.site-tagline {color:#8b7767;}
+
+.wrap {max-width:960px;margin:25px auto;}
+.paper {
+  background:#fff;
+  border:1px solid #e9dacf;
+  border-top:3px solid #e7a266;
+  border-radius:8px;
+  box-shadow:0 4px 16px rgba(98,57,29,.045);
+}
+.paper h1, .paper h2, .wrap > h2, .article-title {color:#64412b;}
+.paper h1 {letter-spacing:.01em;}
+.paper > h2 {border-bottom:1px solid #f0e1d4;padding-bottom:9px;}
+.breadcrumb,.breadcrumb a,.post-date {color:#8b7666;}
+.article-body {color:#332e2a;}
+.article-body blockquote {
+  background:#fff9f3;
+  border-left:3px solid #d58b4c;
+  color:#4b3a2c;
+}
+
+/* 見出し：15px系、コメント一覧のみ14px細字をそのまま維持 */
+.archive-section-title,.comment-header,
+.article-body .nba-media-title {
+  background:#fff8f1;
+  border-color:#ecdccd;
+  border-left-color:#ca7836;
+  color:#6b452b;
+}
+.archive-section-title,.comment-header {border-left-width:3px; border-radius:3px;}
+.comment-header {font-size:14px;font-weight:400;}
+
+/* 記事一覧・サムネイル */
+.archive-grid {gap:13px;}
+.archive-card {
+  background:#fff;
+  border:1px solid #eaded2;
+  border-radius:8px;
+  box-shadow:0 2px 8px rgba(78,44,23,.045);
+  transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease;
+  color:#3f3228;
+}
+.archive-card:hover {
+  background:#fffaf6;
+  border-color:#dba575;
+  box-shadow:0 4px 12px rgba(91,52,25,.095);
+  color:#633918;
+}
+.archive-card-title {color:#4e3829;}
+.archive-card-date {color:#8a796b;}
+.archive-thumb {
+  background:linear-gradient(140deg,#fff6ed,#f7e8d6);
+  color:#a45725;
+  border:1px solid #f4e8dc;
+}
+
+/* コメント：薄い暖色。返信階層や本文文字の設定は元のまま */
+.comment-set {
+  background:#fffaf5;
+  border:1px solid #f0e4d7;
+  border-left:3px solid #e8b585;
+  border-radius:6px;
+}
+.comment-set.reply {background:#fffdfb; border-left-color:#d9c0a9;}
+.comment-byline {color:#6c533f;}
+.comment-author {color:#764728;}
+.comment-date {color:#968170;}
+.comment-orphan {color:#986b4f;}
+.comment-info {color:#867365;}
+
+.comment-all-link {
+  background:#b35d23;
+  border-color:#b35d23;
+  color:#fff;
+  border-radius:5px;
+  box-shadow:0 2px 6px rgba(139,72,30,.10);
+}
+.comment-all-link:hover {background:#954818;border-color:#954818;color:#fff;}
+.comment-full-link {background:#fff;border-color:#bc763c;color:#8f4b20;border-radius:5px;}
+.comment-full-link:hover {background:#fff6ec;color:#713815;}
+.comment-pagination {border-color:#ead8c7;}
+.comment-pagination a {color:#99501f;}
+.pager a,.pager strong {background:#fffaf5;border-color:#e9d7c7;color:#805033;}
+.pager a:hover {background:#ffefe0;border-color:#dfa678;}
+.footer {color:#8b7866;border-top:1px solid #f1e5d9;}
+
+/* YouTube・X：白いカードを維持し、オレンジ/茶色の細部のみ変更 */
+.article-body .nba-media-card {
+  background:#fff;
+  border-color:#ebddce;
+  box-shadow:0 2px 7px rgba(94,58,29,.065);
+  color:#4b392c;
+}
+.article-body .nba-media-card a {color:#925127;}
+.article-body .nba-media-card a:hover {color:#bf682b;}
+.article-body .nba-video-preview {background:#fcf2e8;}
+.article-body .nba-video-play {background:rgba(153,78,29,.90);}
+.article-body .nba-media-source {color:#8b715f;}
+.article-body .nba-media-cta {
+  color:#8b4e24;
+  border-color:#e5ccb8;
+  background:#fff9f3;
+}
+.article-body .nba-x-badge {background:#fff4e8;border-color:#ead4bd;color:#8b552e;}
+.article-body .nba-x-account {color:#664832;}
+.article-body .nba-x-account small {color:#967a64;}
+.article-body .nba-x-text {color:#59493c;}
+.article-body .archive-embed-link,.article-body .archive-x-card {
+  background:#fffaf5;
+  border-color:#ecdccd;
+}
+.article-body .archive-x-card {border-left-color:#d08d52;}
+@media(max-width:700px) {
+  .site-header {padding:12px 15px;}
+  .wrap {margin:12px auto;padding:0 8px;}
+  .paper {padding:18px 14px;}
+  .archive-card {border-radius:6px;}
+}
+/* ===== END NBA ARCHIVE WARM WHITE THEME ===== */
+
+/* ===== NBA CLEAN WHITE, BLUE LINKS 2026-12-27 =====
+   Removes strong orange strokes; keeps warm accent in non-link elements.
+   Other established typography, spacing, response colors, and WP paragraph styles unchanged.
+*/
+:root { --archive-link-blue: #1763a5; --archive-link-hover: #0b4b82; }
+
+/* Thick decorative strokes: header top/bottom, paper top, comment sides,
+   blockquote, media cards and section-title accent become none or thin neutral lines. */
+.site-header {
+  border-bottom: 0;
+  box-shadow: none;
+}
+.paper {
+  border-top: 1px solid #e9dacf;
+}
+.comment-set, .comment-set.reply {
+  background: #fff;
+  border: 1px solid #e9ded4;
+  border-left-width: 1px;
+}
+.article-body blockquote {
+  border-left: 1px solid #e4d5c5;
+}
+.archive-section-title, .comment-header,
+.article-body .nba-media-title {
+  border-left-width: 1px;
+}
+.article-body .archive-x-card { border-left-width: 1px; }
+
+/* Blue text links, including header/site name, article lists, pagination,
+   embed cards and link-styled actions. Preserve neutral non-link typography. */
+a, a:visited,
+.site-header a, .site-header a:visited,
+.breadcrumb a, .breadcrumb a:visited,
+.archive-card, .archive-card:visited,
+.archive-card .archive-card-title,
+.archive-card:visited .archive-card-title,
+.comment-pagination a, .comment-pagination a:visited,
+.pager a, .pager a:visited,
+.article-body a, .article-body a:visited,
+.article-body .nba-media-card a,
+.article-body .nba-media-card a:visited,
+.article-body .nba-media-cta,
+.article-body .nba-media-cta:visited,
+.comment-all-link, .comment-all-link:visited,
+.comment-full-link, .comment-full-link:visited {
+  color: var(--archive-link-blue);
+}
+a:hover,
+.site-header a:hover,
+.breadcrumb a:hover,
+.archive-card:hover, .archive-card:hover .archive-card-title,
+.comment-pagination a:hover,
+.pager a:hover,
+.article-body a:hover,
+.article-body .nba-media-card a:hover,
+.comment-all-link:hover,
+.comment-full-link:hover {
+  color: var(--archive-link-hover);
+}
+a:focus-visible { outline: 2px solid #78a7ca; }
+
+/* Make action links readable as blue text on white (no filled orange buttons). */
+.comment-all-link, .comment-full-link {
+  background:#fff;
+  border:1px solid #afc7da;
+  box-shadow:none;
+}
+.comment-all-link:hover, .comment-full-link:hover {
+  background:#f3f8fc;
+  border-color:#8fbbdc;
+}
+.article-body .nba-media-cta {
+  background:#fff;
+  border-color:#cfdeea;
+}
+/* Keep non-link index-card metadata secondary, not blue. */
+.archive-card-date { color:#8a796b; }
+/* ===== END NBA CLEAN WHITE, BLUE LINKS ===== */
+
+
+/* ===== 2026-12-27 コメント一覧：グレー背景・白文字 =====
+   既存のWordPress式改行、レス文字装飾、32px間隔、青リンクを変更しない。
+   「コメント一覧」の見出しにのみ適用。
+*/
+.archive-section-title.comment-header {
+  background-color: #777d84 !important;
+  color: #ffffff !important;
+  border: 1px solid #777d84 !important;
+  border-left-width: 1px !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+}
+.archive-section-title.comment-header span,
+.archive-section-title.comment-header strong {
+  color: inherit !important;
+}
+/* ===== END コメント一覧グレー見出し ===== */
+
+/* ===== NBA YOUTUBE RED TWO LINK CARD START ===== */
+/* YouTubeだけを変更。ほかのXカード・通常リンク・コメント欄は維持。 */
+.article-body .nba-youtube-card {
+  background: #fff !important;
+  border: 1px solid #e2e2e2 !important;
+  border-radius: 11px !important;
+  box-shadow: 0 2px 9px rgba(0,0,0,.075) !important;
+  overflow: hidden !important;
+}
+.article-body .nba-youtube-card .nba-youtube-layout {
+  display:flex !important; align-items:stretch !important; gap:0 !important;
+}
+.article-body .nba-youtube-card .nba-video-preview {
+  display:flex !important; flex:0 0 38% !important; min-height:164px !important;
+  align-items:center !important; justify-content:center !important;
+  position:relative !important; background:#181818 !important;
+  overflow:hidden !important; cursor:default !important;
+}
+.article-body .nba-youtube-card .nba-video-preview img {
+  display:block !important; width:100% !important; height:100% !important;
+  aspect-ratio:16 / 9 !important; object-fit:cover !important; margin:0 !important;
+}
+.article-body .nba-youtube-card .nba-video-play {
+  position:absolute !important; inset:50% auto auto 50% !important;
+  transform:translate(-50%,-50%) !important;
+  width:62px !important; height:43px !important; border-radius:11px !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  color:#fff !important; background:#ff0033 !important;
+  font-size:22px !important; font-weight:700 !important;
+  box-shadow:0 1px 5px rgba(0,0,0,.22) !important;
+  pointer-events:none !important;
+}
+.article-body .nba-youtube-card .nba-video-content {
+  display:flex !important; flex:1 !important; min-width:0 !important; flex-direction:column !important;
+  align-items:flex-start !important; gap:10px !important; padding:14px 17px 15px !important;
+  background:#fff !important;
+}
+.article-body .nba-youtube-card .nba-youtube-brand {
+  display:inline-flex !important; align-items:center !important; gap:7px !important;
+  color:#111 !important; font-size:13px !important; font-weight:750 !important; line-height:1.2 !important;
+}
+.article-body .nba-youtube-card .nba-youtube-brand-mark {
+  display:inline-flex !important; width:27px !important; height:19px !important;
+  background:#ff0033 !important; color:#fff !important; border-radius:5px !important;
+  align-items:center !important; justify-content:center !important; font-size:11px !important;
+}
+.article-body .nba-youtube-card .nba-media-title {
+  display:block !important; width:100% !important; margin:0 !important; padding:0 !important;
+  background:transparent !important; border:0 !important;
+  color:#171717 !important; font-size:15px !important; line-height:1.55 !important;
+  font-weight:650 !important;
+}
+.article-body .nba-youtube-card a.nba-youtube-title-link,
+.article-body .nba-youtube-card a.nba-youtube-title-link:visited {
+  color:#1a1a1a !important; text-decoration:underline !important;
+  text-decoration-color:#969696 !important; text-underline-offset:3px !important;
+  font-size:15px !important; font-weight:650 !important; line-height:1.55 !important;
+  background:transparent !important;
+}
+.article-body .nba-youtube-card a.nba-youtube-title-link:hover {
+  color:#d9002c !important; text-decoration-color:#d9002c !important;
+}
+.article-body .nba-youtube-card a.nba-media-cta,
+.article-body .nba-youtube-card a.nba-media-cta:visited {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  min-height:43px !important; margin-top:auto !important; padding:11px 19px !important;
+  background:#ff0033 !important; color:#fff !important;
+  border:1px solid #ff0033 !important; border-radius:7px !important;
+  box-shadow:none !important; text-decoration:none !important;
+  font-size:17px !important; font-weight:750 !important; line-height:1.35 !important;
+}
+.article-body .nba-youtube-card a.nba-media-cta:hover {
+  background:#cc0029 !important; border-color:#cc0029 !important;
+  color:#fff !important; text-decoration:none !important;
+}
+.article-body .nba-youtube-card a:focus-visible {
+  outline:3px solid #ff899f !important; outline-offset:2px !important;
+}
+@media(max-width:580px) {
+  .article-body .nba-youtube-card .nba-youtube-layout {flex-direction:column !important;}
+  .article-body .nba-youtube-card .nba-video-preview {flex-basis:auto !important; min-height:0 !important;}
+  .article-body .nba-youtube-card .nba-video-preview img {height:auto !important;}
+  .article-body .nba-youtube-card .nba-video-content {padding:13px 15px 16px !important;}
+  .article-body .nba-youtube-card a.nba-media-cta {width:100% !important; box-sizing:border-box !important;}
+}
+/* ===== NBA YOUTUBE RED TWO LINK CARD END ===== */
+
+
+/* ========================================================================
+   NBA LEGACY — Sports Editorial Theme based on the supplied style.css
+   Reference: clean white / #333 text / #022eb0 links / neutral gray rules
+   Site-specific adaptation; does NOT import the original unrelated ba-* UI.
+   Preserves: WP paragraphs, replies 17px/700/32px, res* colors,
+              framed body 16px/400, comments heading 14px white-on-gray,
+              YouTube red two-link card, fetched video titles.
+   ======================================================================== */
+
+:root {
+  --navy: #333333;
+  --muted: #747474;
+  --border: #e5e5e5;
+  --light: #f6f6f6;
+  --archive-link-blue: #022eb0;
+  --archive-link-hover: #01408e;
+  --sports-ink: #333333;
+  --sports-rule: #e5e5e5;
+  --sports-soft: #f7f7f7;
+}
+html {background: #ffffff !important; color-scheme: light;}
+body {
+  background: #ffffff !important;
+  color: var(--sports-ink) !important;
+  font-family: Helvetica, Arial, "メイリオ", "Hiragino Sans", Meiryo, sans-serif;
+  font-size: 15px;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+a, a:visited {
+  color: #022eb0;
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+a:hover, a:focus-visible {color: #01408e; text-decoration: underline;}
+a:focus-visible {outline: 2px solid #587ab5; outline-offset: 3px;}
+
+/* White, flat site header: no strong colored strokes. */
+.site-header {
+  background: #ffffff !important;
+  color: #333333 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e5e5e5 !important;
+  box-shadow: none !important;
+  padding: 16px max(22px, calc((100vw - 1120px)/2 + 12px));
+}
+.site-header a, .site-header a:visited {color: #222222 !important;}
+.site-header a:hover {color: #022eb0 !important;}
+.site-name {font-size: 17px; font-weight: 700; letter-spacing: .01em; line-height: 1.35;}
+.site-tagline {font-size: 11px; color: #777777 !important; margin-top: 4px;}
+
+/* Similar content rhythm to the supplied 1120px sports news layout,
+   without inventing blank sidebars in a static one-column archive. */
+.wrap {max-width: 1120px !important; padding: 0 18px; margin: 24px auto 44px;}
+.paper {
+  background: #ffffff !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 2px !important;
+  padding: 25px 28px;
+  box-shadow: none !important;
+}
+.paper h1, .paper h2, .wrap > h2, .article-title {color: #333333 !important;}
+.paper h1 {font-size: 22px; font-weight: 700; margin: 0 0 16px; letter-spacing: 0;}
+.article-title {font-size: 23px; line-height: 1.45; font-weight: 700; margin: 12px 0 16px;}
+.breadcrumb, .post-date, .archive-card-date {color: #777777 !important;}
+.breadcrumb a, .breadcrumb a:visited {color: #022eb0 !important;}
+
+/* Understated two-pixel gray editorial rules, rather than orange strokes. */
+.wrap > h2, .paper > h2 {
+  margin: 29px 0 15px;
+  padding: 0 0 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #333333 !important;
+  background: none !important;
+  border: 0;
+  border-bottom: 2px solid #f1f1f1 !important;
+  box-shadow: none;
+}
+.archive-section-title:not(.comment-header) {
+  background: #f1f1f1 !important;
+  color: #333333 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-left: 1px solid #e5e5e5 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 8px 10px;
+  margin: 20px 0 14px;
+  font-size: 15px;
+  font-weight: 700;
+}
+/* Previous user choice: white 14px regular text on a gray bar. */
+.archive-section-title.comment-header,
+.comment-header {
+  background: #555555 !important;
+  color: #ffffff !important;
+  border: 1px solid #555555 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  padding: 8px 11px !important;
+}
+.archive-section-title.comment-header *, .comment-header * {color: #ffffff !important;}
+
+/* Compact, flat article cards in the style of news listings. */
+.archive-grid {gap: 11px !important;}
+.archive-card, .archive-card:visited {
+  background: #ffffff !important;
+  color: #333333 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 12px;
+  transition: background-color .16s, border-color .16s;
+}
+.archive-card:hover {
+  background: #f8f9fc !important;
+  border-color: #aebccc !important;
+  box-shadow: none !important;
+}
+.archive-card-title, .archive-card:visited .archive-card-title {
+  color: #022eb0 !important;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.archive-card:hover .archive-card-title {color: #01408e !important; text-decoration: underline;}
+.archive-card-date {font-size: 11px;}
+.archive-thumb {
+  color: #777777 !important;
+  background: #f2f2f2 !important;
+  border: 1px solid #ededed !important;
+  border-radius: 2px !important;
+}
+
+/* Preserve article structure, colored res labels and WordPress-like line breaks. */
+.article-body {color: #333333 !important; line-height: 1.8;}
+.article-body blockquote {
+  background: #f8f8f8 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 2px !important;
+  color: #444444 !important;
+}
+.article-body .t_h + .t_b {
+  margin-bottom: 32px !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  color: #555555 !important;
+  line-height: 1.8;
+}
+/* Distinct colored responses continue to override inherited gray. */
+.article-body .reskon {color: #000022 !important;}
+.article-body .resblue {color: #0460a7 !important;}
+.article-body .resyellow {color: #8C6239 !important;}
+.article-body .reshai {color: #4C6B73 !important;}
+/* Framed responses retain 16px/regular from earlier user request. */
+.article-body .t_b > div:is(
+  [style*="#f4f4f4" i], [style*="#f6f6f6" i],
+  [style*="#fbfbfb" i], [style*="#f1f1f1" i]
+),
+.article-body .t_b > div:is(
+  [style*="#f4f4f4" i], [style*="#f6f6f6" i],
+  [style*="#fbfbfb" i], [style*="#f1f1f1" i]
+) :is(span,p,div,li) {
+  font-size: 16px !important; font-weight: 400 !important; line-height: 1.8 !important;
+}
+
+/* Comments: white surface, fine neutral borders, no thick side lines. */
+.comment-set, .comment-set.reply {
+  background: #ffffff !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  padding: 12px 14px;
+}
+.comment-byline {font-size: 12px; margin-bottom: 7px; color: #777777 !important;}
+.comment-author {color: #333333 !important;}
+.comment-date, .comment-info {color: #777777 !important;}
+.comment-body {color: #333333 !important; font-size: 14px; line-height: 1.75;}
+.comment-orphan {color: #777777 !important;}
+.comment-pagination {
+  background: #ffffff !important;
+  border-color: #e5e5e5 !important;
+  border-top-width: 1px; border-bottom-width: 1px;
+}
+.comment-pagination a, .comment-pagination a:visited,
+.pager a, .pager a:visited {color: #022eb0 !important;}
+.comment-all-link, .comment-full-link,
+.comment-all-link:visited, .comment-full-link:visited {
+  background: #ffffff !important;
+  border: 1px solid #c4d0e2 !important;
+  color: #022eb0 !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.comment-all-link:hover, .comment-full-link:hover {background: #f6f8fc !important;color: #01408e !important;}
+.pager a, .pager strong {background: #ffffff !important;border-color: #e5e5e5 !important;color: #022eb0 !important;}
+.pager a:hover {background: #f6f8fc !important;border-color: #c4d0e2 !important;}
+.footer {border-top: 1px solid #e5e5e5 !important;color: #777777 !important;background: #ffffff !important;}
+
+/* X and neutral external-link cards: flat whites / tiny gray borders. */
+.article-body .nba-x-card, .article-body .nba-media-card:not(.nba-youtube-card),
+.article-body .archive-x-card, .article-body .archive-embed-link {
+  background: #ffffff !important;
+  color: #333333 !important;
+  border: 1px solid #e5e5e5 !important;
+  border-radius: 3px !important;
+  box-shadow: none !important;
+}
+.article-body .nba-x-badge {
+  color: #ffffff !important; background: #222222 !important;
+  border: 0 !important; border-radius: 4px;
+}
+.article-body .nba-x-account {color: #333333 !important;}
+.article-body .nba-x-account small, .article-body .nba-x-text {color: #555555 !important;}
+.article-body .nba-x-text {font-size: 13px;}
+.article-body .nba-x-card a, .article-body .nba-x-card a:visited {color:#022eb0 !important;}
+.article-body .nba-x-card a:hover {color:#01408e !important;}
+
+/* YouTube's user-approved official-looking red/white card remains intact.
+   Only its outer shadow is flattened to match the new editorial layout. */
+.article-body .nba-youtube-card {
+  border-color: #e5e5e5 !important;
+  border-radius: 5px !important;
+  box-shadow: none !important;
+}
+
+@media(max-width:700px) {
+  .site-header {padding: 13px 15px;}
+  .wrap {margin: 12px auto 28px; padding: 0 10px;}
+  .paper {padding: 17px 14px;}
+  .paper h1 {font-size: 19px;}
+  .article-title {font-size: 20px;}
+  .archive-grid {grid-template-columns: 1fr;}
+  .archive-card {padding: 10px;}
+  .comment-set.reply {margin-left: 18px;}
+}
+/* ===== End Sports Editorial Theme ===== */
+
+/* ===== 2026-12-28: response and comment spacing / name-time regular weight =====
+   Only typography of author/time rows and separation between replies is changed.
+   Existing colors (including green names and reskon/resblue/resyellow/reshai),
+   17px bold response body, WordPress line breaks and media cards are preserved.
+*/
+/* Names, numbering and timestamps in the article response stream: regular weight */
+.article-body .t_h,
+.article-body .t_h *,
+.article-body .res_name,
+.article-body .res_name * {
+  font-weight: 400 !important;
+}
+/* Gap after each in-article response until the following name row */
+.article-body .t_h + .t_b {
+  margin-bottom: 32px !important;
+}
+/* WordPress comments: author/date also regular, with 32px between boxes */
+.comment-set .comment-byline,
+.comment-set .comment-byline *,
+.comment-set .comment-author,
+.comment-set .comment-date {
+  font-weight: 400 !important;
+}
+.comment-set,
+.comment-set.reply {
+  margin-top: 0 !important;
+  margin-bottom: 32px !important;
+}
+/* ===== end response and comment spacing ===== */
